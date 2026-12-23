@@ -39,3 +39,7 @@ This repository **summarizes and adapts principles**, not Apple's copyrighted pr
 - [TikTok security topics](https://www.tiktok.com/t/ZPFQsEEkE/)
 
 The two supplied screenshots were used as topic lists. Full video contents were not independently reviewed. Each topic was reinterpreted as a conditional defensive or design practice, and security requirements were grounded in the authoritative sources above. UDS's anti-pattern catalog is an editorial review aid, not a scientifically validated AI-authorship detector. HIG-aligned principles and mandatory security/accessibility constraints take precedence over optional ideas.
+
+## External motion skill (optional)
+- [Transitions.dev skills](https://transitions.dev/skill), [installation](https://transitions.dev/detail.html?doc=installation-agent), [official source](https://github.com/Jakubantalik/transitions.dev), [license](https://github.com/Jakubantalik/transitions.dev/blob/b5a62e101c4dab56a63be5fd7839378131ebbeb7/LICENSE), and [terms](https://transitions.dev/terms.html).
+- [UDS integration](../skills/transitions-dev/README.md) records the reviewed revision, per-project installation procedure, usage limits and decision order. This is an independent implementation reference, not an official Apple resource or permission to redistribute the library.

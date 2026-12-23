@@ -12,6 +12,7 @@ A change is **not design complete** until its user task works under normal, erro
 - Responsive layout has no blocking overlaps, clipping or inaccessible controls.
 - Loading, error and empty states recover correctly; users understand what happened.
 - Reduced-motion preference honored; no flashing/inaccessible animated-only information.
+- Motion cannot block essential actions, cause stale interaction state, hide error or permission feedback, lose focus, or misrepresent success; test interruption and accessibility where relevant.
 - Privacy/permission consequences explicit where relevant.
 - No fake data, fake success feedback, broken link or untested claim of completed action.
 
@@ -20,12 +21,12 @@ A change is **not design complete** until its user task works under normal, erro
 - Consistent token usage, iconography and copy.
 - Defined component state coverage (including disabled and failure).
 - Good touch target comfort, text scaling and large-content resilience.
-- No jarring layout shift or sluggish interaction.
+- No jarring layout shift or sluggish interaction; test applicable transitions on representative devices, with rapid interactions and reduced motion.
 - Current platform conventions respected.
 - Screenshots reviewed at representative viewport sizes and color themes.
 
 ## P2 — Polish after fundamentals
-- Fine-tuned easing and spatial continuity.
+- Fine-tuned easing and spatial continuity using existing UDS/project tokens; see [Transitions.dev integration](../skills/transitions-dev/README.md) for optional recipes.
 - Optical spacing refinements.
 - Subtle elevation, carefully controlled translucency and extra delight.
 - Optional brand expression improvements and [craft patterns](INTERFACE_CRAFT_PATTERNS.md) that meet a defined task or platform need.
@@ -39,7 +40,7 @@ A change is **not design complete** until its user task works under normal, erro
 | Accessibility | Automated audit plus keyboard/manual screen-reader notes |
 | Responsive | Screenshots or recorded review at relevant sizes |
 | States | Loading/error/empty/success check |
-| Motion | Reduced-motion verified |
+| Motion | Relevant normal/reduced-motion, rapid reversal/cancel, keyboard/focus, state and performance checks; source/revision and license review for adopted third-party recipes |
 | Performance | No measurable regression or relevant profiling |
 | Changes | Files, scope and migration notes |
 

@@ -41,3 +41,27 @@ Apply reduced-motion policy deliberately; avoid globally disabling essential pro
 
 ## Acceptance questions
 Can users tell what changed? Does motion match input? Can someone complete tasks with it disabled? Does a slow device still respond? Are animations stable under rapid repeated interaction?
+
+## Transitions.dev integration
+
+Use the [approved external motion skill integration](../skills/transitions-dev/README.md) as an optional implementation resource for web components. For native platforms prefer platform motion APIs and conventions. UDS security/accessibility requirements and HIG-aligned philosophy take precedence; the selected recipe is a starting point, not a requirement.
+
+### Motion selection and token mapping
+
+| Interaction | UDS treatment |
+|---|---|
+| Press, hover, selection | Brief local feedback, touch/keyboard equivalent; focus ring immediate and visible |
+| Menu, dialog, popover | Motion from meaningful origin, fast dismissal, focus management; don't delay dismissal unnecessarily |
+| Sheet, screen, navigation | Preserve perceived spatial relationship, back and gesture alternatives |
+| Loading, progress, completion | Stable dimensions; communicate actual state; never animate unverified success |
+| List changes and values | Preserve identity/scroll and reading order; avoid excessive emphasis for frequent changes |
+| Error | Persistent readable message and recovery; optional short feedback, no motion-only signal |
+
+Existing UDS durations remain authoritative defaults. Adapt recipe-specific values to the intent and current project's tokens instead of importing upstream root variables wholesale. Where a contextual exception is necessary, document the reason and verify the resulting behavior. Prefer transform/opacity for visual motion; use layout animation selectively when content must actually reflow.
+
+### Motion-specific acceptance
+
+- Test entry, exit, reversal, rapid repeat, navigation/unmount, cancellation and error paths. A stale animation must never overwrite a newer state.
+- Preserve focus, reading order and accessible names; use static equivalents with reduced motion, including progress and status.
+- Avoid clashing or overlapping motion, distracting loops, unnecessary blur/overshoot and layout shifts. Measure applicable performance or record representative device checks.
+- Do not use animation completion as authorization, a transaction commit, or the sole indicator that work finished.

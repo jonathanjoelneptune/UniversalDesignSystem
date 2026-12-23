@@ -33,6 +33,13 @@ Read `README.md`, `docs/DESIGN_RULES.md`, `docs/ACCESSIBILITY.md`, `docs/QUALITY
 - Avoid generic UI decoration, filler labels/copy, false metrics and dead controls. Preserve purposeful styles. Choose craft techniques only when they meet a specific task or platform need; do not add them as a cargo-cult checklist.
 - Use a targeted audit and minimal changes. Existing features and truthful AI/privacy disclosures must remain intact.
 
+## Motion-specific workflow
+- Read [UDS motion guidance](docs/MOTION.md) and the [Transitions.dev integration](skills/transitions-dev/README.md) for transitions, component state animation, gesture feedback or motion audits.
+- Use the official `transitions-ds` skill for component design; `transitions-dev` for a targeted recipe; `transitions-polish` for existing animations. Installation is per consuming project, optional and subject to verified licensing/provenance. Do not install or vendor the entire library into UDS.
+- Prefer existing native/project patterns and motion tokens; map selected recipes by intent. Do not introduce a competing global token scale or override Apple-inspired principles, accessibility, security or product requirements.
+- Audit before changing, then apply only scoped, justified motion. Verify rapid toggles/reversal, reduced motion, focus and keyboard, real loading/error/success states, and responsive performance. Record source/revision where external code is adopted.
+- Do not run external tooling, connect paid/hosted services, inject live scripts or transmit code/data without applicable authorization; never fabricate progress or success through animation.
+
 ## Implementation workflow
 1. Baseline: note task, affected screens, project tokens, existing behavior and applicable security risks.
 2. Design: outline information hierarchy, states, responsiveness and keyboard path.

@@ -37,3 +37,6 @@ The 20 topics below come from the user-supplied UI-tip screenshot. They are a me
 
 ## Adoption
 For each selected pattern record the user problem, platform, fallback, security impact, failure mode, and test. If there is no user problem, do not add the technique.
+
+## Motion recipe reference
+For relevant interaction patterns, see [Transitions.dev integration](../skills/transitions-dev/README.md). Select a single applicable recipe or existing native transition; retain the state semantics, security, reduced-motion fallback and testing guidance in the table above. Use the design-system skill for component states and the polish skill for tuning existing motion. Do not install the whole library or add decorative motion as a default.

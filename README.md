@@ -20,7 +20,7 @@ Design should help people complete meaningful tasks confidently. Interfaces shou
 1. Read [Design philosophy](docs/DESIGN_PHILOSOPHY.md) and [mandatory rules](docs/DESIGN_RULES.md).
 2. Define a project's audience, jobs-to-be-done, content model, platform and unique visual personality in [project adoption](docs/PROJECT_ADOPTION.md).
 3. Reuse [tokens](tokens/tokens.json) and [CSS foundations](implementation/tokens.css); review [components](docs/COMPONENTS.md) and [interaction patterns](docs/INTERACTIONS.md).
-4. Implement accessible semantics and platform conventions per [implementation](docs/IMPLEMENTATION.md), [accessibility](docs/ACCESSIBILITY.md), and [motion](docs/MOTION.md).
+4. Implement accessible semantics and platform conventions per [implementation](docs/IMPLEMENTATION.md), [accessibility](docs/ACCESSIBILITY.md), and [motion](docs/MOTION.md). For motion-specific work, consult the [Transitions.dev integration](skills/transitions-dev/README.md).
 5. Audit relevant screens using [AI design anti-patterns](docs/AI_DESIGN_ANTIPATTERNS.md); select only applicable [craft patterns](docs/INTERFACE_CRAFT_PATTERNS.md).
 6. Define trust boundaries, data sensitivity and security controls before building with [security by design](docs/SECURITY_BY_DESIGN.md) and the [risk catalog](docs/SECURITY_RISK_CATALOG.md).
 7. Before shipping, run the [quality gate](docs/QUALITY_GATE.md), [design review](templates/PR_DESIGN_CHECKLIST.md) and [security review](templates/SECURITY_REVIEW.md) as appropriate.
@@ -35,6 +35,7 @@ Design should help people complete meaningful tasks confidently. Interfaces shou
 | Components | [Components](docs/COMPONENTS.md) | Structure and states |
 | Interaction | [Interactions](docs/INTERACTIONS.md) | Tasks, forms, navigation, errors |
 | Motion | [Motion](docs/MOTION.md) | Behavior and reduced motion |
+| External motion skills | [Transitions.dev integration](skills/transitions-dev/README.md) | Official skill selection, installation, licensing and verification |
 | Accessibility | [Accessibility](docs/ACCESSIBILITY.md) | Inclusive baseline |
 | Engineering | [Implementation](docs/IMPLEMENTATION.md) | How to build and test |
 | Adaptation | [Project adoption](docs/PROJECT_ADOPTION.md) | Theme without losing personality |
@@ -53,7 +54,7 @@ Design should help people complete meaningful tasks confidently. Interfaces shou
 - No blanket requirement to use blur, glass, rounded cards, gradients or animation. Visual restraint should serve content.
 
 ## Governance
-Version baseline: **0.2.0** (design craft and security by design; foundational tokens remain at 0.1.0). Changes to public tokens or mandatory rules require a short rationale, screenshots for UI changes, accessibility impact and migration notes. A team's app may override visual tokens, but not security, privacy, accessibility, functional feedback or interaction safety requirements.
+Version baseline: **0.3.0** (motion skill integration; foundational tokens remain at 0.1.0). Changes to public tokens or mandatory rules require a short rationale, screenshots for UI changes, accessibility impact and migration notes. A team's app may override visual tokens, but not security, privacy, accessibility, functional feedback or interaction safety requirements.
 
 ## Source of inspiration
 [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/), [Apple design principles](https://developer.apple.com/design/human-interface-guidelines/design-principles/), [WCAG 2.2](https://www.w3.org/TR/WCAG22/). Security references: [OWASP ASVS](https://asvs.owasp.org/), [OWASP Top 10](https://owasp.org/projects/top-ten), [NIST SSDF](https://csrc.nist.gov/Projects/ssdf). See [source notes](docs/REFERENCES.md).
