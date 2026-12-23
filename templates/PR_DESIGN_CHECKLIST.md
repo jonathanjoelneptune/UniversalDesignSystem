@@ -1,0 +1,25 @@
+# UI / design pull request checklist
+
+## Summary
+- User job and problem:
+- Screens/components changed:
+- Why existing patterns could not be reused (if relevant):
+
+## Evidence
+- [ ] Main user flow tested
+- [ ] Before/after screenshots (if visual change)
+- [ ] Mobile/narrow and desktop/wide checked
+- [ ] 200% text and relevant reflow/zoom checked
+- [ ] Keyboard and screen-reader spot checks
+- [ ] Contrast and targets checked
+- [ ] Loading, empty, success and error states checked
+- [ ] Reduced-motion preference checked
+- [ ] Light/dark/high contrast as supported
+- [ ] No unnecessary dependency or new competing token system
+- [ ] No P0 blockers under `docs/QUALITY_GATE.md`
+
+## Results
+- Tests actually run:
+- Known gaps:
+- Follow-up issues:
+- Screenshots / video:
