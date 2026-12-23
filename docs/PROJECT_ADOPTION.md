@@ -18,16 +18,20 @@ motion_character: "subtle"
 must_keep_existing_patterns: []
 accessibility_target: "WCAG 2.2 AA where applicable"
 known_constraints: []
+security_exposure: "local-only / public / authenticated / high sensitivity"
+data_classes: []
+trust_boundaries: []
+security_review_owner: ""
 ```
 
 ## Integration steps
 1. Audit UI routes/screens, patterns, existing tokens, device targets and major problems.
-2. Document brand expression separately from universal interaction rules.
+2. Document brand expression separately from universal interaction rules. Map trust boundaries and check the [security baseline](SECURITY_BY_DESIGN.md) before changing data, auth, APIs or integrations.
 3. Map current values to semantic tokens, avoid a wholesale restyle.
 4. Migrate one representative screen, including forms, navigation, loading and error.
 5. Compare before/after on mobile and desktop, including keyboard and accessibility.
 6. Extract reusable components only after real repetition appears.
-7. Add pull request quality gate; migrate further screens incrementally.
+7. Add pull request quality gate, applicable security review and anti-pattern audit; migrate further screens incrementally.
 
 ## Project personalities
 - A reflective journaling product may use warm surfaces, illustration and more editorial typography.
@@ -36,7 +40,7 @@ known_constraints: []
 All must share the same clarity, accessible feedback, responsive quality and recovery requirements.
 
 ## Exception log
-Each deliberate deviation records: rule, rationale, user benefit, platform, risk, verification and owner. Accessibility blockers require remediation, not arbitrary waivers.
+Each deliberate deviation records: rule, rationale, user benefit, platform, risk, verification and owner. Accessibility and material security blockers require remediation, not arbitrary waivers.
 
 ## Avoid scope creep
 Do not introduce a new component library, redesign unrelated screens or replace the project's branding during a UDS integration unless this is explicitly part of the user-approved task.

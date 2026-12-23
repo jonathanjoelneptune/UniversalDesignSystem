@@ -23,3 +23,19 @@ This repository **summarizes and adapts principles**, not Apple's copyrighted pr
 
 ## Interpretation boundary
 **Source says:** purpose, clarity, familiarity, adaptive layouts, motion and accessibility matter. **UDS proposes:** specific spacing scales, default radii, durations, structure, release gates and code conventions. Never describe UDS defaults as mandatory Apple guidelines.
+
+## Security sources
+- [OWASP ASVS 5.0](https://asvs.owasp.org/) — detailed application security requirements and verification; use for selected risk-appropriate requirements.
+- [OWASP Top 10 (2025)](https://owasp.org/projects/top-ten) — awareness of major web risks, not a complete release checklist.
+- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) and [secure application development](https://cheatsheetseries.owasp.org/cheatsheets/Secure_Application_Development_Cheat_Sheet.html) — practical controls.
+- [OWASP LLM prompt injection prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) — defensive AI integration.
+- [OWASP SSRF prevention](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html), [CSRF prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).
+- [NIST SSDF](https://csrc.nist.gov/Projects/ssdf) — secure development lifecycle.
+- [Next.js authentication](https://nextjs.org/docs/pages/guides/authentication), [historical middleware vulnerability advisory](https://github.com/advisories/GHSA-f82v-jwr5-mffw) — patch regularly and authorize at data/service boundaries.
+- [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security) and [storage access control](https://supabase.com/docs/guides/storage/security/access-control) — platform-specific isolation and file authorization.
+
+## User-supplied idea sources (December 2026)
+- [TikTok interface tips](https://www.tiktok.com/t/ZT539UYEA/)
+- [TikTok security topics](https://www.tiktok.com/t/ZPFQsEEkE/)
+
+The two supplied screenshots were used as topic lists. Full video contents were not independently reviewed. Each topic was reinterpreted as a conditional defensive or design practice, and security requirements were grounded in the authoritative sources above. UDS's anti-pattern catalog is an editorial review aid, not a scientifically validated AI-authorship detector. HIG-aligned principles and mandatory security/accessibility constraints take precedence over optional ideas.

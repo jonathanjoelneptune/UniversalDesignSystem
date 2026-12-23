@@ -61,3 +61,9 @@
 
 ## Anti-patterns
 No fake click targets; no navigation surprise; no modal chains; no excessive confirmation; no placeholder-only labels; no auto-playing distracting motion; no loading spinner with no path to recovery; no inaccessible icon-only action; no fragile fixed-height text containers; no design changes that conceal functionality just to look cleaner.
+
+## Precedence and AI-generated design review
+HIG-aligned philosophy and platform conventions govern design; mandatory security, accessibility and reliability constraints apply first. Use [AI design anti-patterns](AI_DESIGN_ANTIPATTERNS.md) to audit unnecessary decoration, generic layout, filler copy and missing real-world states. Use [interface craft patterns](INTERFACE_CRAFT_PATTERNS.md) only for a validated task. No card, gradient, pill, skeleton or glass material is inherently wrong.
+
+## Security and privacy
+MUST satisfy relevant [security-by-design controls](SECURITY_BY_DESIGN.md). Treat clients/model output as untrusted, enforce authorization and high-impact business logic at trusted boundaries; protect secrets, private data, sessions, retries and recovery. Design informed user consent and truthful status before adding visual polish. Review [risk catalog](SECURITY_RISK_CATALOG.md).

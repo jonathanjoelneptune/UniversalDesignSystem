@@ -3,6 +3,8 @@
 A change is **not design complete** until its user task works under normal, error and accessibility conditions. These are UDS project requirements, not official Apple certification criteria.
 
 ## P0 — Block release if failed
+- Applicable [security-by-design controls](SECURITY_BY_DESIGN.md) and [security risk review](SECURITY_RISK_CATALOG.md) have evidence; no unresolved material unauthorized access, exposed secrets, critical integrity defects, or known exploitable critical/high risks. Missing evidence for relevant critical controls blocks release.
+- Authorization and private-data isolation verified at trusted boundaries; test negative access cases, unsafe inputs, recovery, retries and AI/tool permissions as applicable.
 - Primary user flow works with valid input; no known data-loss or destructive surprises.
 - Navigation and all key actions reachable by keyboard or appropriate assistive input.
 - Correct labels/semantics/focus visibility and no focus trap.
@@ -14,7 +16,7 @@ A change is **not design complete** until its user task works under normal, erro
 - No fake data, fake success feedback, broken link or untested claim of completed action.
 
 ## P1 — Fix before ordinary release unless explicitly accepted
-- Distinct hierarchy and clear primary action.
+- Distinct hierarchy and clear primary action; relevant [anti-patterns](AI_DESIGN_ANTIPATTERNS.md) reviewed.
 - Consistent token usage, iconography and copy.
 - Defined component state coverage (including disabled and failure).
 - Good touch target comfort, text scaling and large-content resilience.
@@ -26,11 +28,12 @@ A change is **not design complete** until its user task works under normal, erro
 - Fine-tuned easing and spatial continuity.
 - Optical spacing refinements.
 - Subtle elevation, carefully controlled translucency and extra delight.
-- Optional brand expression improvements.
+- Optional brand expression improvements and [craft patterns](INTERFACE_CRAFT_PATTERNS.md) that meet a defined task or platform need.
 
 ## Required evidence
 | Evidence | Acceptable proof |
 |---|---|
+| Security | [Security review](../templates/SECURITY_REVIEW.md), applicability rationale, negative tests, scan/configuration evidence and risk decisions |
 | Functional | Tested task path and observed result |
 | Static | Lint/typecheck or reason not available |
 | Accessibility | Automated audit plus keyboard/manual screen-reader notes |
@@ -41,7 +44,7 @@ A change is **not design complete** until its user task works under normal, erro
 | Changes | Files, scope and migration notes |
 
 ## Review scorecard (optional)
-Score clarity, navigation, hierarchy, consistency, accessibility, feedback, responsiveness, performance and craft from 0–3. **A score never overrides a P0 blocker.** Use trends to identify recurring design debt.
+Score clarity, navigation, hierarchy, consistency, accessibility, feedback, responsiveness, performance and craft from 0–3. **A score never overrides a P0 blocker (including security and accessibility).** Use trends to identify recurring design debt.
 
 ## Suggested PR acceptance comment
 "Purpose: … | Screens: … | States tested: … | Keyboard/AT: … | Viewports: … | Light/dark: … | Reduced motion: … | Automated tests: … | Known gaps: …"

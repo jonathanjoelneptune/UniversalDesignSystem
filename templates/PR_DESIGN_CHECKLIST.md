@@ -16,6 +16,10 @@
 - [ ] Reduced-motion preference checked
 - [ ] Light/dark/high contrast as supported
 - [ ] No unnecessary dependency or new competing token system
+- [ ] Applicable AI-design anti-patterns reviewed; no filler or unsupported controls
+- [ ] Optional craft patterns have a user need and safe fallback
+- [ ] Security impact and threat boundaries assessed
+- [ ] Security review completed where applicable; negative authorization, isolation, privacy, retry and other relevant tests documented
 - [ ] No P0 blockers under `docs/QUALITY_GATE.md`
 
 ## Results

@@ -1,10 +1,10 @@
 # Instructions for coding assistants
 
-Read `README.md`, `docs/DESIGN_RULES.md`, `docs/ACCESSIBILITY.md`, `docs/QUALITY_GATE.md` before editing UI. Read only the relevant specialized document for the task. This repository defines a cross-project standard, not an instruction to copy Apple's visual appearance.
+Read `README.md`, `docs/DESIGN_RULES.md`, `docs/ACCESSIBILITY.md`, `docs/QUALITY_GATE.md` before editing UI. For work touching authentication, data, APIs, storage, network, deployment, AI or external integrations, also read `docs/SECURITY_BY_DESIGN.md` and relevant `docs/SECURITY_RISK_CATALOG.md` entries before implementation. For UI design or a “de-AI” review, consult `docs/AI_DESIGN_ANTIPATTERNS.md`; use `docs/INTERFACE_CRAFT_PATTERNS.md` selectively. Read only specialized documents relevant to the task. This repository defines a cross-project standard, not an instruction to copy Apple's visual appearance.
 
 ## Decision order
 1. User goal, product constraints, security, accessibility and reliability.
-2. Existing product patterns and platform-native conventions.
+2. HIG-aligned design philosophy and platform-native conventions; preserve established product patterns where consistent with those principles.
 3. Reusable semantic components and shared tokens.
 4. Distinct project personality, with no decorative complexity.
 5. Extra polish and motion only after core behavior works.
@@ -24,15 +24,24 @@ Read `README.md`, `docs/DESIGN_RULES.md`, `docs/ACCESSIBILITY.md`, `docs/QUALITY
 - Separate UDS opinions from official platform or accessibility requirements.
 - Do not say a design has been tested unless tests were run.
 
+## Security and craft requirements
+- Security/privacy/accessibility and data integrity cannot be traded for cosmetic simplicity. For every applicable change, identify assets, trust boundaries, roles, untrusted inputs and negative tests.
+- Authorization, trusted pricing/entitlements, data isolation and transaction integrity MUST be enforced server-side or at a trusted native boundary; never rely on UI restrictions, route guards or AI instructions.
+- Use vetted authentication, scoped credentials, safe input/output handling, private-by-default storage, supported dependencies, and safe production configuration. Keep secrets out of client code, Git and logs.
+- For AI features, treat model input/output as untrusted; enforce tool authorization, validated arguments, data scope and budgets independently. Require meaningful consent for relevant data use or consequential external actions.
+- Check relevant security evidence with `templates/SECURITY_REVIEW.md`; explicitly record gaps and block material security failures. Do not imply security certification.
+- Avoid generic UI decoration, filler labels/copy, false metrics and dead controls. Preserve purposeful styles. Choose craft techniques only when they meet a specific task or platform need; do not add them as a cargo-cult checklist.
+- Use a targeted audit and minimal changes. Existing features and truthful AI/privacy disclosures must remain intact.
+
 ## Implementation workflow
-1. Baseline: note task, affected screens, project tokens and existing behavior.
+1. Baseline: note task, affected screens, project tokens, existing behavior and applicable security risks.
 2. Design: outline information hierarchy, states, responsiveness and keyboard path.
 3. Implement: small coherent patch; reuse primitives.
-4. Verify: run lint/typecheck/tests where available; manually inspect state matrix and breakpoints.
+4. Verify: run lint/typecheck/tests where available; manually inspect state matrix and breakpoints; perform applicable negative security and authorization checks in authorized test environments.
 5. Report: summarize files, visual/behavioral changes, tests run, known limitations, and any migration risk.
 
 ## Definition of done
-Pass `docs/QUALITY_GATE.md`; attach before/after screenshots when visual layout changes. If a check cannot run, disclose it and create a focused follow-up rather than claiming compliance.
+Pass `docs/QUALITY_GATE.md`, including applicable security controls; attach before/after screenshots when visual layout changes. If a check cannot run, disclose it and create a focused follow-up rather than claiming compliance.
 
 ## Short prompt for other projects
-"Follow the Universal Design System repository's AGENTS.md and relevant docs. Preserve this product's identity. Build for clarity, semantic accessibility, responsive behavior, restrained motion and testable states; use existing project components before adding new ones."
+"Follow the Universal Design System repository's AGENTS.md and relevant docs. Preserve this product's identity. Build for clarity, semantic accessibility, responsive behavior, restrained motion, testable states and security by design; use existing project components before adding new ones."
